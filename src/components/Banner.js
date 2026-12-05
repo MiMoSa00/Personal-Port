@@ -1,38 +1,30 @@
 import { useState, useEffect } from "react";
-import { Col, Container, Row } from "react-bootstrap";
+import { Container } from "react-bootstrap";
 import { ArrowRightCircle } from "react-bootstrap-icons";
-import headerImg from '../assets/img/header-img.svg';
+import heroCode from '../assets/img/hero-code.svg';
+import { FloatingShapes } from './FloatingShapes';
 import 'animate.css';
 import TrackVisibility from 'react-on-screen';
-
 
 export const Banner = () => {
     const [loopNum, setLoopNum] = useState(0);
     const [isDeleting, setIsDeleting] = useState(false);
-    const toRotate = ["Front-end Developer", "Back-end Developer", "Mobile Developer"];
+    const toRotate = ["Software Developer", "Full-Stack Engineer", "Cybersecurity Enthusiast", "Author & Writer"];
     const [text, setText] = useState('');
     const [delta, setDelta] = useState(300 - Math.random() * 100);
-    const period = 2000; 
+    const period = 2000;
 
     useEffect(() => {
-        let ticker = setInterval(() => {
-            tick(); // Call the `tick` function here
-        }, delta);
-
+        let ticker = setInterval(() => { tick(); }, delta);
         return () => { clearInterval(ticker); };
-    }, [text]); // Dependency array ensures `tick` runs when `text` changes
+    }, [text]);
 
     const tick = () => {
         let i = loopNum % toRotate.length;
         let fullText = toRotate[i];
         let updatedText = isDeleting ? fullText.substring(0, text.length - 1) : fullText.substring(0, text.length + 1);
-
         setText(updatedText);
-
-        if (isDeleting) {
-            setDelta(prevDelta => prevDelta / 2);
-        }
-
+        if (isDeleting) setDelta(prevDelta => prevDelta / 2);
         if (!isDeleting && updatedText === fullText) {
             setIsDeleting(true);
             setDelta(period);
@@ -43,26 +35,69 @@ export const Banner = () => {
         }
     };
 
+    const handleConnect = () => {
+        const target = document.getElementById('contact');
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+    };
+
     return (
         <section className="banner" id="home">
-            <Container>
-                <Row className="align-items-center">
-                    <Col xs={12} md={6} xl={7}>
-                        <TrackVisibility>
-                        {({ isVisible}) =>
-                        <div className={isVisible ? "animate__animated animate__fadeIn" : ""}>
-                        <span className="tagline">Welcome to my Portfolio</span>
-                        <h1>{'Hi, I`m a web developer'}, <span className="wrap">{text}</span></h1>
-                        <p>Hi, I'm a passionate and dedicated web developer with a strong focus on creating dynamic, user-friendly, and visually appealing websites. With expertise in modern web technologies, I specialize in crafting responsive designs and seamless user experiences. I thrive on solving complex problems, bringing creative ideas to life, and continuously learning to stay ahead in the ever-evolving world of web development. Let's build something amazing together!</p>
-                        <button onClick={() => console.log('connect')}>Let's connect <ArrowRightCircle size={25} /></button>
+            {/* Code image as atmospheric background */}
+            <div
+                className="banner-code-bg"
+                style={{ backgroundImage: `url(${heroCode})` }}
+                aria-hidden="true"
+            ></div>
+            <div className="banner-code-overlay" aria-hidden="true"></div>
+
+            {/* Deep background orbs (warm + cool) */}
+            <div className="banner-orb banner-orb--coral" aria-hidden="true"></div>
+            <div className="banner-orb banner-orb--purple" aria-hidden="true"></div>
+            <div className="banner-orb banner-orb--blue" aria-hidden="true"></div>
+
+            {/* Floating 3D shapes that morph between cube / sphere / ring */}
+            <FloatingShapes />
+
+            {/* Grid texture */}
+            <div className="banner-grid" aria-hidden="true"></div>
+
+            <Container className="banner-content">
+                <TrackVisibility>
+                    {({ isVisible }) =>
+                        <div className={isVisible ? "animate__animated animate__fadeIn hero-inner" : "hero-inner"}>
+                            <span className="tagline animate__animated animate__fadeInUp">Available for new projects</span>
+
+                            <h1 className="hero-headline animate__animated animate__fadeInUp animate__delay-1s">
+                                <span className="hero-line">Hi, I'm</span>
+                                <span className="hero-line hero-name">
+                                    <span className="name-gradient">Mimi.</span>
+                                </span>
+                                <span className="hero-line hero-role">
+                                    <span className="wrap">{text}</span><span className="cursor-blink">|</span>
+                                </span>
+                            </h1>
+
+                            <p className="hero-sub animate__animated animate__fadeInUp animate__delay-2s">
+                                Software developer and author with nearly five years of experience building
+                                fast, thoughtful web products — grounded in cybersecurity fundamentals,
+                                with a growing focus on ethical hacking.
+                            </p>
+
+                            <div className="hero-cta-row animate__animated animate__fadeInUp animate__delay-3s">
+                                <button onClick={handleConnect} className="cta-button">
+                                    Let's connect <ArrowRightCircle size={22} />
+                                </button>
+                                <a href="#projects" className="cta-ghost">
+                                    See my work
+                                </a>
+                            </div>
                         </div>}
-                        </TrackVisibility>
-                    </Col>
-                    <Col xs={12} md={6} xl={5}>
-                        <img src={headerImg} alt="Header Img" />
-                    </Col>
-                </Row>
+                </TrackVisibility>
             </Container>
+
+            <div className="scroll-indicator" aria-hidden="true">
+                <span></span>
+            </div>
         </section>
     );
 };

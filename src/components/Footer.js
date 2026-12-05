@@ -1,29 +1,65 @@
 import { Col, Container, Row } from "react-bootstrap";
+import { Linkedin, Github, Instagram, EnvelopeFill } from "react-bootstrap-icons";
 import { MailchimpForm } from "./MailchimpForm";
-import logo from '../assets/img/Logo (2).png'; 
-import navIcon1 from '../assets/img/nav-icon1.svg';
-import navIcon2 from '../assets/img/nav-icon2.svg';
-import navIcon3 from '../assets/img/nav-icon3.svg';
 
 export const Footer = () => {
-     return (
+    const year = new Date().getFullYear();
+
+    const scrollToTop = (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    return (
         <footer className="footer">
             <Container>
-                <Row className="align-items-center">
+                {/* Newsletter sits inside the footer now, no overlap */}
                 <MailchimpForm />
-                <Col sm={6}>
-                <img src={logo} alt="Logo" />
-                </Col>
-                <Col sm={6} className="text-center text-sm-end">
-                <div className="social-icon">
-                    <a href=""><img src={navIcon1} alt='' /></a>
-                    <a href=""><img src={navIcon2} alt='' /></a>
-                    <a href=""><img src={navIcon3} alt='' /></a>
-                </div>
-                <p>CopyRight 2025. All Rights Reserved</p>
-                </Col>
+
+                <Row className="footer-main align-items-center">
+                    <Col md={6} className="footer-brand-col">
+                        <a href="#home" onClick={scrollToTop} className="footer-brand">
+                            <span className="brand-name">Mimi</span>
+                            <span className="brand-dot"></span>
+                        </a>
+                        <p className="footer-tag">
+                            Software developer, cybersecurity enthusiast and author.
+                        </p>
+                    </Col>
+                    <Col md={6} className="footer-social-col text-center text-md-end">
+                        <div className="social-icon footer-social">
+                            <a href="mailto:oluwamomiokpaise@gmail.com" aria-label="Email">
+                                <EnvelopeFill size={18} />
+                            </a>
+                            <a
+                                href="https://www.linkedin.com/in/okpaise-mimi-a384a524a"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="LinkedIn"
+                            >
+                                <Linkedin size={18} />
+                            </a>
+                            <a
+                                href="https://github.com/MiMoSa00"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="GitHub"
+                            >
+                                <Github size={18} />
+                            </a>
+                            <a
+                                href="https://www.instagram.com/dramaqueen._101/?hl=en"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Instagram"
+                            >
+                                <Instagram size={18} />
+                            </a>
+                        </div>
+                        <p className="footer-copy">© {year} Mimi · All rights reserved</p>
+                    </Col>
                 </Row>
             </Container>
         </footer>
-     )
-}
+    );
+};
