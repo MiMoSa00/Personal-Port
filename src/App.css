@@ -1836,3 +1836,497 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
     justify-content: center !important;
   }
 }
+
+/* =====================================================================
+   COMPREHENSIVE RESPONSIVE PASS
+   Tablets (≤991), Phones (≤767), Small phones (≤480)
+   ===================================================================== */
+
+/* Global safety — stop horizontal overflow */
+html,
+body {
+  overflow-x: hidden;
+}
+
+.App {
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ========== TABLET (≤991px) ========== */
+@media (max-width: 991px) {
+
+  /* Banner */
+  .banner {
+    padding: 160px 0 100px;
+    min-height: auto;
+  }
+
+  .hero-headline {
+    letter-spacing: -1px;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+  }
+
+  .banner-code-bg {
+    background-size: 140% auto;
+    opacity: 0.1;
+  }
+
+  /* Navbar on tablet — allow collapse to stack neatly */
+  nav.navbar .navbar-collapse {
+    padding-top: 16px;
+  }
+
+  nav.navbar .ms-auto {
+    margin-left: 0 !important;
+    margin-top: 8px;
+  }
+
+  span.navbar-text {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .social-icon {
+    margin-left: 0;
+  }
+
+  .navbar-text button.nav-cta {
+    margin-left: 0;
+  }
+
+  /* Skills */
+  .skill-bx {
+    padding: 50px 28px;
+    border-radius: 40px;
+    margin-top: -40px;
+  }
+
+  .skill h2 {
+    font-size: 36px;
+  }
+
+  .skill-grid {
+    gap: 20px;
+  }
+
+  /* Projects */
+  .project {
+    padding: 60px 0;
+  }
+
+  .project h2 {
+    font-size: 36px;
+  }
+
+  .project .nav.nav-pills .nav-link {
+    padding: 12px 28px;
+    font-size: 15px;
+  }
+
+  /* Contact */
+  .contact {
+    padding: 80px 0 120px;
+  }
+
+  .contact-heading {
+    font-size: 36px;
+  }
+
+  .contact-form-wrap {
+    margin-top: 40px;
+    padding: 28px 22px;
+  }
+}
+
+/* ========== PHONE (≤767px) ========== */
+@media (max-width: 767px) {
+
+  /* Banner */
+  .banner {
+    padding: 130px 0 80px;
+  }
+
+  .banner .tagline {
+    font-size: 11px;
+    padding: 6px 12px;
+  }
+
+  .hero-headline {
+    letter-spacing: -0.5px;
+    line-height: 1.05;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    line-height: 1.55em;
+    max-width: 100%;
+    margin-bottom: 28px !important;
+  }
+
+  .hero-cta-row {
+    gap: 12px;
+  }
+
+  .hero-cta-row .cta-button {
+    padding: 12px 24px !important;
+    font-size: 15px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-cta-row .cta-ghost {
+    width: 100%;
+    text-align: center;
+    padding: 11px 20px;
+  }
+
+  .scroll-indicator {
+    bottom: 24px;
+  }
+
+  /* Shapes — smaller, positioned not to crowd text */
+  .shape--one {
+    width: 160px;
+    height: 160px;
+    top: 2%;
+    right: -40px;
+    opacity: 0.55;
+  }
+
+  .shape--two {
+    width: 140px;
+    height: 140px;
+    bottom: 2%;
+    left: -30px;
+    opacity: 0.5;
+  }
+
+  .shape--three,
+  .shape--four {
+    display: none;
+  }
+
+  /* Skills — center cards on mobile, less padding */
+  .skill-bx {
+    padding: 36px 18px;
+    border-radius: 28px;
+    margin-top: -30px;
+  }
+
+  .skill h2 {
+    font-size: 30px;
+  }
+
+  .skill p {
+    font-size: 15px;
+    margin: 10px 0 40px 0;
+  }
+
+  .skill-grid {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 16px;
+  }
+
+  .skill-card {
+    padding: 24px 22px;
+  }
+
+  .skill-card__header h4 {
+    font-size: 20px;
+  }
+
+  .skill-pill {
+    font-size: 12px;
+    padding: 7px 12px;
+  }
+
+  /* Projects — center cards & keep scatter small so cards don't fly off-screen */
+  .project {
+    padding: 50px 0;
+  }
+
+  .project h2 {
+    font-size: 30px;
+  }
+
+  .project p {
+    font-size: 15px;
+  }
+
+  .project .nav.nav-pills {
+    flex-wrap: wrap;
+    justify-content: center !important;
+    gap: 8px;
+  }
+
+  .project .nav.nav-pills .nav-item {
+    margin: 0;
+  }
+
+  .project .nav.nav-pills .nav-link {
+    padding: 10px 24px;
+    font-size: 14px;
+    width: auto;
+  }
+
+  .project .row {
+    justify-content: center;
+  }
+
+  .proj-imgbx {
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .proj-txtx {
+    padding: 20px 20px 24px;
+  }
+
+  .proj-txtx h4 {
+    font-size: 18px;
+  }
+
+  .proj-txtx span {
+    font-size: 13px;
+  }
+
+  /* Tone down the scatter distances so cards stay within viewport */
+  .proj-reveal {
+    --scatter-x: 0px !important;
+    --scatter-y: 60px !important;
+    --scatter-rot: 0deg !important;
+    transform: translate(0, 60px) scale(0.6);
+  }
+
+  @keyframes projAppear {
+    0% {
+      opacity: 0;
+      transform: translate(0, 60px) scale(0.6);
+    }
+
+    60% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 1;
+      transform: translate(0, 40px) scale(0.92);
+    }
+  }
+
+  @keyframes projSettle {
+    0% {
+      transform: translate(0, 40px) scale(0.92);
+    }
+
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+  }
+
+  /* Contact */
+  .contact {
+    padding: 60px 0 90px;
+  }
+
+  .contact-tag {
+    font-size: 11px;
+    padding: 5px 12px;
+  }
+
+  .contact-heading {
+    font-size: 30px;
+    line-height: 1.2;
+  }
+
+  .contact-sub {
+    font-size: 15px;
+    margin-bottom: 24px;
+  }
+
+  .contact-direct {
+    gap: 10px;
+  }
+
+  .contact-direct__item {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+
+  .contact-direct__icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .contact-direct__label {
+    font-size: 11px;
+  }
+
+  .contact-direct__value {
+    font-size: 14px;
+    word-break: break-word;
+  }
+
+  .contact-form-wrap {
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+
+  .contact-form label {
+    font-size: 12px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    font-size: 14px;
+    padding: 11px 14px;
+  }
+
+  .contact-submit {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Footer — stack brand + socials, center everything */
+  .footer-main {
+    text-align: center;
+  }
+
+  .footer-brand-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-brand {
+    justify-content: center;
+  }
+
+  .footer-tag {
+    text-align: center;
+  }
+
+  .footer-copy {
+    text-align: center;
+  }
+}
+
+/* ========== SMALL PHONE (≤480px) ========== */
+@media (max-width: 480px) {
+
+  /* Banner — tighter */
+  .banner {
+    padding: 110px 0 60px;
+  }
+
+  .banner .tagline {
+    letter-spacing: 1px;
+  }
+
+  .hero-headline .hero-role {
+    font-size: 20px;
+  }
+
+  .hero-sub {
+    font-size: 14px;
+  }
+
+  /* Shapes — just one subtle shape */
+  .shape--one {
+    width: 130px;
+    height: 130px;
+    opacity: 0.4;
+  }
+
+  .shape--two {
+    display: none;
+  }
+
+  /* Skills */
+  .skill h2 {
+    font-size: 26px;
+  }
+
+  .skill-card {
+    padding: 20px 18px;
+  }
+
+  .skill-card__header h4 {
+    font-size: 18px;
+  }
+
+  .skill-card__icons {
+    gap: 8px;
+  }
+
+  .skill-pill {
+    font-size: 11px;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .skill-pill img {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Projects */
+  .project h2 {
+    font-size: 26px;
+  }
+
+  .proj-txtx h4 {
+    font-size: 17px;
+  }
+
+  .proj-tag {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+
+  .proj-btn {
+    font-size: 12px;
+    padding: 7px 14px;
+  }
+
+  /* Contact */
+  .contact-heading {
+    font-size: 26px;
+  }
+
+  .contact-form-wrap {
+    padding: 20px 14px;
+  }
+
+  /* NavBar */
+  .brand-name {
+    font-size: 24px;
+  }
+
+  /* Newsletter */
+  .newsletter-bx {
+    padding: 24px 16px;
+  }
+
+  .newsletter-bx h3 {
+    font-size: 19px;
+  }
+
+  .newsletter-bx h3::after {
+    font-size: 12px;
+  }
+}
