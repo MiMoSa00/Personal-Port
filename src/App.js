@@ -1,4 +1,3 @@
-import logo from './assets/img/logo.svg';
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { Banner } from "./components/Banner";
@@ -11,10 +10,10 @@ import { Projects } from './components/Projects';
 function App() {
   return (
     <div className="App">
-    <NavBar />
+      <NavBar />
       <Banner />
       <Skills />
-     <Projects />
+      <Projects />
       <Contact />
       <Footer />
     </div>

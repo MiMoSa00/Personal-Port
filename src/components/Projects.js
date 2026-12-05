@@ -162,7 +162,7 @@ export const Projects = () => {
                 </Row>
             </Container>
 
-            <img className="background-image-right" src={colorSharp2} alt="Image" />
+            <img className="background-image-right" src={colorSharp2} alt="" />
         </section>
     );
 };

@@ -3,7 +3,6 @@ import { Col, Container, Row } from "react-bootstrap";
 import { EnvelopeFill, Linkedin, Github, GeoAltFill, SendFill } from "react-bootstrap-icons";
 import TrackVisibility from "react-on-screen";
 import "animate.css";
-import contactimg from "../assets/img/contact-img.svg";
 
 const MY_EMAIL = "oluwamomiokpaise@gmail.com";
 
